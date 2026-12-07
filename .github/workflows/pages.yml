@@ -1,7 +1,7 @@
-name: Deploy static preview to GitHub Pages
+name: Deploy Kelsterbite to GitHub Pages
 on:
   push:
-    branches: [build/master-prompt-platform]
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
