@@ -1,52 +1,36 @@
-# Kelsterbite
+# KELSTERBITE — Multi-page digital platform
 
-A responsive restaurant storefront and local demo operations dashboard for Kelsterbite, built around the original black / gold / cream visual identity.
+This branch starts the rebuild against the supplied Master Build Prompt.
 
-## Run locally
+## Routes
+- Home: /
+- Menu: /menu/
+- Product detail/customization: /menu/[product]/
+- Cart: /cart/
+- Checkout readiness: /checkout/ (live submission deliberately disabled)
+- Order confirmation: /order-confirmation/ (no false success state)
+- Bite Club: /bite-club/ (membership disabled pending backend)
+- About: /about/
+- Contact: /contact/
+- Admin: /admin/ (disabled pending server-side authentication)
 
-No build step or package manager is required.
+## Local development
+Run npm install, then npm run dev.
 
-1. Clone the repository.
-2. Open `index.html` in a browser, or serve the folder with any static server (for example `python -m http.server 4173`).
-3. Visit `http://localhost:4173`.
+## Source-verified menu
+Menu names, burger prices, single/double prices, ingredients, extras and opening hours were transcribed from the supplied kelsterbite_v2.html. Smash Burgers: El Clásico 6/9 EUR; Muuh York 8/11 EUR; Smoky Joe 8/11 EUR; Eggmek 9/12 EUR; Chickeriki 7/10 EUR. Bocadillos: Krosse Krabbe 6 EUR; Philly-Cheese Steak 13 EUR; NY-Chopped Cheese 9 EUR; Chicken-Chopped Cheese 9 EUR; Mergues 9 EUR; Tiger Shrimps 9.90 EUR. Menu upgrade +5 EUR with drink and French Fries.
 
-## Included
+## Honest launch blockers
+This is the first frontend architecture, not a live ordering platform. Checkout does not submit orders. There is no backend, shared customer database, payment, restaurant notification, real authentication or loyalty ledger. Product image layer preview is structural only and must be replaced with approved, product-specific transparent ingredient photography. Stock images must be replaced with authentic Kelsterbite product photography. Allergens are not guessed.
 
-- Responsive German restaurant landing page
-- Menu categories: Smash Burger, Bocadillos, Extras & Snacks
-- Product customizer and cart
-- Simulated pickup checkout and order confirmation
-- Local Bite Club points
-- Rule-based Bite Bot assistant
-- Staff dashboard: overview, order status updates, CSV export, menu price/category edits, add/remove menu items, demo settings
-- Mobile navigation and accessible menu tabs
-- Original supplied HTML reference in `reference/kelsterbite_v2.html`
+## Production sequence
+1. Approved product photos and ingredient layers.
+2. Supabase database, Auth, Storage, RLS and server-side order/price validation.
+3. Real checkout, order state transitions and restaurant notifications.
+4. Verified-purchase loyalty ledger, rewards, referrals and consent controls.
+5. Protected admin with staff roles and management workflows.
+6. Menu-grounded AI assistant.
+7. Accessibility, mobile, security and end-to-end testing.
 
-## Staff demo
-
-- Open `/#admin` (or use **Staff Login** in the footer)
-- Demo password: `bite2026`
-
-## Important: demo backend only
-
-This repository intentionally runs without Vercel or Supabase for now. Data is persisted in the browser's `localStorage` under `kelsterbite.demo.v1`.
-
-That means:
-- Orders are visible only in the same browser profile/device.
-- There is no real restaurant notification or kitchen ticket.
-- No payment is processed.
-- Staff login is a demo gate, not secure authentication.
-- Bite Club points are local demo points, not shared customer accounts.
-
-Do not use this prototype to accept real orders. Before launch, replace the local store with a server-side database/API, add secure staff authentication and roles, connect order notifications, confirm menu/allergens/hours, and integrate a real payment or pay-at-pickup workflow.
-
-## Design reference
-
-The reference copy preserves the original uploaded HTML's layout, typography, and styling. Its seven embedded JPEG data URLs have been replaced with a single remote image URL to keep the repository lightweight. The primary design tokens are:
-
-- Gold: `#c9a255`
-- Highlight gold: `#e8c97a`
-- Black: `#080808`
-- Dark: `#101010`
-- Cream: `#f2ede4`
-- Fonts: Bebas Neue, Inter, Playfair Display
+## Hosting
+Next.js static export can host the frontend on GitHub Pages but cannot run server-side order, auth, database or admin APIs. A backend-capable host is required for production. Do not enable live ordering on the static preview.

@@ -1,0 +1,3 @@
+import type { Metadata } from "next"; import "./globals.css";
+export const metadata:Metadata={title:{default:"KELSTERBITE — Handcrafted Smash Burgers",template:"%s — KELSTERBITE"},description:"Handcrafted Smash Burgers in Kelsterbach. Frisches Fleisch vom Biometzger · 100% Halal.",openGraph:{title:"KELSTERBITE",description:"Handcrafted Smash Burgers · Kelsterbach",type:"website",locale:"de_DE"}};
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="de"><body>{children}</body></html>}
