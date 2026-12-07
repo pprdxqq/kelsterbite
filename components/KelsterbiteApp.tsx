@@ -12,8 +12,8 @@ export default function KelsterbiteApp({route}:{route:string}){
  useEffect(()=>{localStorage.setItem(STORE,JSON.stringify(cart))},[cart]);
  const subtotal=cart.reduce((s,x)=>s+x.unit*x.qty,0);
  const notify=(s:string)=>{setNotice(s);window.setTimeout(()=>setNotice(""),2200)};
- const add=(p:Product,dbl=false,rem:string[]=[],extra:Extra[]=[])=>
-  {const unit=(dbl&&p.doublePrice?p.doublePrice:p.price)+extra.reduce((s,x)=>s+x.price,0);const key=[p.id,dbl?"double":"single",...rem.slice().sort(),...extra.map(x=>x.id).sort()].join(":");setCart(old=>{const f=old.find(x=>x.key===key);return f?old.map(x=>x.key===key?{...x,qty:x.qty+1}:x):[...old,{key,id:p.id,name:p.name,unit,qty:1,removed:rem,added:extra,double:dbl}]});notify(p.name+" added to your bag")};
+ const add=(p:Product,dbl=false,rem:string[]=[],extra:Extra[]=[],combo=false)=>
+  {const unit=(dbl&&p.doublePrice?p.doublePrice:p.price)+extra.reduce((s,x)=>s+x.price,0)+(combo?5:0);const key=[p.id,dbl?"double":"single",combo?"menu":"plain",...rem.slice().sort(),...extra.map(x=>x.id).sort()].join(":");setCart(old=>{const f=old.find(x=>x.key===key);return f?old.map(x=>x.key===key?{...x,qty:x.qty+1}:x):[...old,{key,id:p.id,name:p.name,unit,qty:1,removed:rem,added:extra,double:dbl,menu:combo}]});notify(p.name+" added to your bag")};
  const setQty=(key:string,d:number)=>setCart(old=>old.map(x=>x.key===key?{...x,qty:x.qty+d}:x).filter(x=>x.qty>0));
  const slug=route.startsWith("/menu/")?route.split("/")[2]:null, selected=slug?getProduct(slug):undefined;
  const header=<header className="subnav"><Link className="wordmark" href="/">KELSTER<span>BITE</span><small>SMASH BURGER · KELSTERBACH</small></Link><nav><Link href="/menu/">MENU</Link><Link href="/bite-club/">BITE CLUB</Link><Link href="/about/">ABOUT</Link><Link href="/contact/">CONTACT</Link></nav><Link className="nav-cta" href="/cart/">BAG ({cart.reduce((s,x)=>s+x.qty,0)}) ↗</Link></header>;
