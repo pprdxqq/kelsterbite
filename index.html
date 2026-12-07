@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="Handcrafted Smash Burger in Kelsterbach. Frisches Fleisch vom Biometzger, 100% Halal. Jetzt entdecken und vorbestellen.">
+  <meta property="og:title" content="Kelsterbite — Smash Burger Kelsterbach">
+  <meta property="og:description" content="Handcrafted Smash Burgers. Frisch, saftig, kompromisslos.">
+  <meta property="og:type" content="website">
+  <title>Kelsterbite — Smash Burger Kelsterbach</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23080808'/%3E%3Ctext x='50' y='68' font-size='62' text-anchor='middle' fill='%23c9a255' font-family='Arial' font-weight='bold'%3EK%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="announcement"><span>FRISCHES FLEISCH VOM BIOMETZGER</span><i>✦</i><span>100% HALAL</span><i>✦</i><span>SMASHED FRESH. SERVED HOT.</span></div>
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="Kelsterbite Startseite"><span class="brand-mark">K</span><span>KELSTER<span class="gold">BITE</span><small>SMASH BURGER · KELSTERBACH</small></span></a>
+    <button class="mobile-menu" id="mobileMenu" aria-label="Menü öffnen">☰</button>
+    <nav class="main-nav" id="mainNav">
+      <a href="#menu">Speisekarte</a><a href="#story">Unser Anspruch</a><a href="#visit">Besuch uns</a>
+      <button class="nav-order" data-action="cart">Bestellen <span>↗</span></button>
+    </nav>
+  </header>
+
+  <main id="storefront">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> KELSTERBACH · BERGSTRASSE 31</p>
+        <h1>GOOD FOOD.<br><em>NO</em> SHORTCUTS.</h1>
+        <p class="hero-lead">Handcrafted Smash Burgers.<br>Frisch. Saftig. Kompromisslos.</p>
+        <div class="hero-actions"><a class="btn btn-gold" href="#menu">Speisekarte entdecken <span>↘</span></a><a class="text-link" href="#story">Was uns besonders macht <span>↗</span></a></div>
+        <div class="hero-proof"><span>✦ 100% HALAL</span><span>✦ FRISCH VOM BIOMETZGER</span><span>✦ MADE WITH PASSION</span></div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-image"></div><div class="hero-stamp"><span>SMASHED</span><b>FRESH</b><span>EVERY DAY</span></div>
+        <div class="hero-side-note">BUILT DIFFERENT<br>BITTEN BETTER.</div>
+      </div>
+      <div class="hero-bottom"><span>01 / 03</span><span>SCROLL TO TASTE</span><span>↓</span></div>
+    </section>
+
+    <section class="ticker" aria-label="Markenbotschaft"><div>SMASHED FRESH <b>✳</b> NEVER FROZEN <b>✳</b> BIG FLAVOUR <b>✳</b> LOCAL LOVE <b>✳</b> SMASHED FRESH <b>✳</b> NEVER FROZEN <b>✳</b> BIG FLAVOUR <b>✳</b> LOCAL LOVE <b>✳</b></div></section>
+
+    <section class="intro section-wrap" id="story">
+      <div class="section-kicker">01 — THE CRAFT</div><div class="intro-grid">
+        <h2>WENIGER<br>BLABLA.<br><em>MEHR BISS.</em></h2>
+        <div class="intro-text"><p class="large-copy">Ein guter Burger braucht keine Ausreden. Nur starke Zutaten, die richtige Hitze und Liebe zum Detail.</p><p>Wir smashen frisch auf der Platte, arbeiten mit Fleisch vom Biometzger und bauen jeden Burger so, wie wir ihn selbst am liebsten essen. Ehrlich, saftig und 100% Halal.</p><a class="text-link" href="#menu">Lern unsere Burger kennen <span>↘</span></a></div>
+      </div>
+      <div class="craft-grid"><div class="craft-photo craft-one"><span>01 / THE SMASH</span></div><div class="craft-photo craft-two"><span>02 / THE MELT</span></div><div class="craft-photo craft-three"><span>03 / THE BITE</span></div></div>
+    </section>
+
+    <section class="menu-section section-wrap" id="menu">
+      <div class="menu-heading"><div><div class="section-kicker">02 — THE MENU</div><h2>DEIN NÄCHSTER<br><em>LIEBLINGSBISS.</em></h2></div><p>Jeder Burger frisch gesmasht.<br>Dein Geschmack entscheidet.</p></div>
+      <div class="menu-tabs" role="tablist" aria-label="Speisekarten-Kategorien">
+        <button class="menu-tab active" role="tab" aria-selected="true" data-category="burger">Smash Burger <span>01</span></button>
+        <button class="menu-tab" role="tab" aria-selected="false" data-category="bocadillos">Bocadillos <span>02</span></button>
+        <button class="menu-tab" role="tab" aria-selected="false" data-category="sides">Extras & Snacks <span>03</span></button>
+      </div>
+      <div class="menu-grid" id="menuGrid" aria-live="polite"></div>
+      <div class="menu-foot"><span>* Alle Burger werden frisch zubereitet. Allergene und Zusatzstoffe gerne auf Anfrage.</span><button class="btn btn-outline" data-action="cart">Warenkorb öffnen <span>↗</span></button></div>
+    </section>
+
+    <section class="manifesto"><div class="manifesto-image"></div><div class="manifesto-copy"><div class="section-kicker">03 — OUR PROMISE</div><h2>NOT JUST<br>A BURGER.<br><em>A WHOLE MOOD.</em></h2><p>Gute Zutaten. Heißer Grill. Kalte Drinks. Und ein Burger, an den du morgen noch denkst.</p><a href="#visit" class="btn btn-gold">Komm vorbei <span>↗</span></a></div></section>
+
+    <section class="loyalty section-wrap"><div class="loyalty-badge">KB<br><small>CLUB</small></div><div><div class="section-kicker">04 — THE BITE CLUB</div><h2>EVERY BITE<br>GETS YOU <em>CLOSER.</em></h2><p>Sammle bei jeder Demo-Bestellung Punkte und entdecke, wie sich Treue lohnt. Dein Punktestand wird lokal auf diesem Gerät gespeichert.</p><div class="loyalty-stats"><span><b>10 PTS</b><small>PRO EURO</small></span><span><b>250 PTS</b><small>DEIN STARTER-ZIEL</small></span><span><b>100%</b><small>GOOD VIBES</small></span></div></div></section>
+
+    <section class="visit section-wrap" id="visit"><div class="visit-copy"><div class="section-kicker">05 — FIND YOUR BITE</div><h2>SEE YOU<br><em>SOON.</em></h2><p>Bergstraße 31<br>65451 Kelsterbach</p><div class="visit-links"><a href="tel:+4915732002266">01573 200 2266 ↗</a><a href="https://maps.google.com/?q=Bergstraße+31,+65451+Kelsterbach" target="_blank" rel="noreferrer">Route planen ↗</a><a href="https://instagram.com/kelsterbite" target="_blank" rel="noreferrer">@kelsterbite ↗</a></div></div><div class="hours-card"><span class="section-kicker">OPENING HOURS</span><div class="hours-row"><span>Montag – Freitag</span><b>11:30 – 22:00</b></div><div class="hours-row"><span>Samstag</span><b>12:00 – 23:00</b></div><div class="hours-row"><span>Sonntag</span><b>12:00 – 22:00</b></div><small>Öffnungszeiten sind Demo-Angaben — bitte vor dem Besuch telefonisch bestätigen.</small></div></section>
+  </main>
+
+  <section class="admin-app hidden" id="adminApp"></section>
+  <footer class="footer"><a class="brand" href="#top"><span class="brand-mark">K</span><span>KELSTER<span class="gold">BITE</span><small>SMASH BURGER · KELSTERBACH</small></span></a><span>© 2026 KELSTERBITE. MADE WITH PASSION.</span><div><a href="mailto:kelsterbite@gmail.com">CONTACT</a><a href="https://instagram.com/kelsterbite" target="_blank" rel="noreferrer">INSTAGRAM ↗</a><a href="#admin" id="adminLink">STAFF LOGIN</a></div></footer>
+
+  <div class="cart-backdrop" id="cartBackdrop"></div><aside class="cart-drawer" id="cartDrawer" aria-label="Warenkorb"><div class="drawer-head"><div><span class="section-kicker">YOUR ORDER</span><h3>Warenkorb <span id="cartCount">0</span></h3></div><button class="icon-btn" data-action="close-cart" aria-label="Warenkorb schließen">✕</button></div><div class="cart-items" id="cartItems"></div><div class="cart-bottom"><div class="cart-subtotal"><span>Zwischensumme</span><b id="cartSubtotal">0,00 €</b></div><p class="cart-note">Abholung vor Ort · Bezahlung bei Abholung. Demo-Checkout, keine echte Bestellung.</p><button class="btn btn-gold full" id="checkoutBtn">Zur Kasse <span>→</span></button></div></aside>
+
+  <div class="modal-backdrop" id="modalBackdrop"><div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="icon-btn modal-close" data-action="close-modal" aria-label="Schließen">✕</button><div id="modalContent"></div></div></div>
+  <button class="assistant-fab" id="assistantFab" aria-label="Kelsterbite Assistent öffnen">✳</button><div class="assistant-panel hidden" id="assistantPanel"><div class="assistant-head"><div><b>BITE BOT</b><small>Dein Kelsterbite Guide</small></div><button class="icon-btn" id="assistantClose">✕</button></div><div class="assistant-messages" id="assistantMessages"><div class="bot-message">Hey! 👋 Ich helfe dir bei der Karte, Zutaten und deinem nächsten Burger. Was darf's sein?</div></div><div class="assistant-suggestions"><button data-prompt="Welcher Burger ist euer Klassiker?">Bestseller</button><button data-prompt="Was ist halal?">Halal?</button><button data-prompt="Wo seid ihr?">Standort</button></div><form id="assistantForm"><input id="assistantInput" placeholder="Frag den Bite Bot …" autocomplete="off"><button aria-label="Senden">↑</button></form></div>
+  <script src="./app.js"></script>
+</body>
+</html>
