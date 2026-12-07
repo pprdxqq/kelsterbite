@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kelsterbite v2 — Original Design Reference</title>
+<!--
+  Reference snapshot based on the uploaded kelsterbite_v2.html.
+  The original 7.8 MB file embedded seven JPEGs as data URLs. This lightweight
+  reference preserves its visual system and content structure without duplicating
+  those large embedded image payloads. The production implementation lives at /index.html.
+-->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=Inter:wght@300;400;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#c9a255;--gold2:#e8c97a;--dim:#7a6030;--black:#080808;--dark:#101010;--white:#f2ede4;--grey:#555}
+*{box-sizing:border-box}body{margin:0;background:var(--black);color:var(--white);font-family:Inter,sans-serif}
+nav{position:fixed;inset:0 0 auto;padding:1.4rem 3.5rem;background:#080808;display:flex;justify-content:space-between}
+.brand,h1,h2{font-family:"Bebas Neue",sans-serif;letter-spacing:.04em}.brand{font-size:2rem}.brand span,.gold{color:var(--gold)}
+.hero{min-height:700px;padding:180px 8%;display:flex;align-items:center;background:linear-gradient(90deg,#080808,transparent),url("https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1600&q=80") center/cover}
+h1{font-size:clamp(5rem,12vw,10rem);line-height:.8;margin:1rem 0}.hero p{max-width:520px;line-height:1.8}
+.ticker{padding:16px;color:var(--gold);font-family:"Bebas Neue";letter-spacing:.15em;border-block:1px solid #332818}
+section{padding:80px 8%}.section-title{font:clamp(3rem,7vw,6rem)/.9 "Bebas Neue"}.menu-tabs{display:flex;gap:10px}.menu-tabs button{background:none;border:1px solid var(--dim);color:var(--white);padding:12px 20px}.menu-tabs button.active{background:var(--gold);color:#080808}
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:18px}.bento article{background:#101010;padding:38px;min-height:260px}
+footer{padding:35px 8%;border-top:1px solid #222}
+</style>
+</head>
+<body>
+<nav><div class="brand">KELSTER<span>BITE</span></div><div>SPEISEKARTE　 INFOS　 ANRUFEN</div></nav>
+<main>
+<section class="hero"><div><small>Kelsterbach · Bergstraße 31</small><h1>KELSTER<br><span class="gold">BITE</span></h1><p>Handcrafted Smash Burgers<br>Frisches Fleisch vom Biometzger · 100% Halal</p></div></section>
+<div class="ticker">SMASH BURGER · BOCADILLOS · BAGUETTES · SWEET POTATO FRIES · HALAL · BIOMETZGER · KELSTERBACH</div>
+<section><div class="section-title">THE CRAFT.</div><div class="bento"><article>FRISCHES FLEISCH VOM BIOMETZGER</article><article>100% HALAL · HANDCRAFTED</article></div></section>
+<section><div class="section-title">DIE SPEISEKARTE.</div><div class="menu-tabs"><button class="active">Smash Burger</button><button>Bocadillos</button><button>Extras & Snacks</button></div><p>Alle Burger erhältlich als Single / Double · Menü +5€</p></section>
+<section><div class="section-title">KELSTERBACH · BERGSTRASSE 31</div><p>Mo–Mi 11–14 & 17–22 · Do Ruhetag · Fr 11–14 & 17–22 · Sa–So 10–14 & 17–22</p><p>01573 200 2266 · kelsterbite@gmail.com · @kelsterbite</p></section>
+</main><footer>© 2026 KELSTERBITE · ORIGINAL DESIGN REFERENCE</footer>
+</body></html>
