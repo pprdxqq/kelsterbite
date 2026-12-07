@@ -47,30 +47,38 @@ footer{padding:35px 0;border-top:1px solid var(--line);color:#777;font-size:.7re
 <script>
 const menu = {
  burger:[
- {id:"classic",name:"El Clásico",desc:"Beef · American Cheese · Pickles · Onion · Ketchup · Mayo",price:6,double:9,category:"Smash Burger"},
- {id:"cheese",name:"Cheese Please",desc:"Beef · Double Cheese · Pickles · House Sauce",price:7,double:10,category:"Smash Burger"},
- {id:"bbq",name:"BBQ Bacon",desc:"Beef · Cheese · Crispy Beef Bacon · BBQ Sauce · Onion",price:8,double:11,category:"Smash Burger"},
- {id:"spicy",name:"Hot & Spicy",desc:"Beef · Cheese · Jalapeños · Spicy Sauce",price:7.5,double:10.5,category:"Smash Burger"},
- {id:"truffle",name:"Truffle Smash",desc:"Beef · Cheese · Truffle Mayo · Caramelized Onion",price:8.5,double:11.5,category:"Smash Burger"},
- {id:"chicken",name:"Crispy Chicken",desc:"Crispy Chicken · Salad · Tomato · House Sauce",price:8,double:11,category:"Smash Burger"}
+ {id:"classic",name:"El Clásico",desc:"Beef · American Cheese · Pickles · Onion · Ketchup · Mustard",price:6,double:9,category:"Smash Burger"},
+ {id:"muuh-york",name:"Muuh York",desc:"Beef · American Cheese · Beef Bacon · Salad · Tomato · Pickles · Onion · Ketchup · Mustard",price:8,double:11,category:"Smash Burger"},
+ {id:"smoky-joe",name:"Smoky Joe",desc:"Beef · American Cheese · Salad · Tomato · Pickles · Caramelized Onion · Smoky Sauce",price:8,double:11,category:"Smash Burger"},
+ {id:"eggmek",name:"Eggmek",desc:"Beef · American Cheese · Pickles · Onion · Egg · Sucuk · Ketchup · Mustard",price:9,double:12,category:"Smash Burger"},
+ {id:"chickeriki",name:"Chickeriki",desc:"Chicken · American Cheese · Salad · Tomato · House Sauce",price:7,double:10,category:"Smash Burger"}
  ],
  boca:[
- {id:"boca-merguez",name:"Merguez",desc:"Merguez · Fries · Tomato Vegetable Sauce",price:9,category:"Bocadillos"},
- {id:"boca-shrimp",name:"Tiger Shrimps",desc:"Shrimps · Fries · Salad · Garlic Mayo",price:9.9,category:"Bocadillos"},
- {id:"boca-philly",name:"Philly-Cheese Steak",desc:"Steak · Onion · Cheese Sauce",price:13,category:"Bocadillos"},
- {id:"boca-chopped",name:"NY-Chopped Cheese",desc:"Beef · Cheese · Onion · Paprika · Salad · Tomato · Ketchup · Mayo",price:10,category:"Bocadillos"}
+ {id:"crab",name:"Krosse Krabbe",desc:"Krosse Krabben · Salad · Tomato · House Sauce",price:6,category:"Bocadillos"},
+ {id:"philly",name:"Philly-Cheese Steak",desc:"Steak · Onion · Cheese Sauce",price:13,category:"Bocadillos"},
+ {id:"ny-chopped",name:"NY-Chopped Cheese",desc:"Beef · Cheese · Onion · Paprika · Salad · Tomato · Ketchup · Mayo",price:9,category:"Bocadillos"},
+ {id:"chicken-chopped",name:"Chicken-Chopped Cheese",desc:"Chicken · Cheese · Onion · Paprika · Salad · Tomato · House Sauce",price:9,category:"Bocadillos"},
+ {id:"mergues",name:"Mergues",desc:"Mergues · Fries · Tomato Vegetable Sauce",price:9,category:"Bocadillos"},
+ {id:"tiger-shrimps",name:"Tiger Shrimps",desc:"Shrimps · Fries · Salad · Garlic Mayo",price:9.9,category:"Bocadillos"}
  ],
  extras:[
- {id:"fries",name:"French Fries",desc:"Knusprige Pommes",price:3.5,category:"Extras & Snacks"},
- {id:"sweet-fries",name:"Sweet Potato Fries",desc:"Süßkartoffel-Pommes",price:4.5,category:"Extras & Snacks"},
- {id:"nuggets",name:"Chicken Nuggets",desc:"Knusprig & saftig",price:5,category:"Extras & Snacks"},
- {id:"onion-rings",name:"Onion Rings",desc:"Goldbraun frittiert",price:4.5,category:"Extras & Snacks"},
- {id:"chilli-cheese",name:"Chilli Cheese",desc:"Würzig & cremig",price:3,category:"Extras & Snacks"},
- {id:"truffle-mayo",name:"Truffle Mayo",desc:"Extra Dip",price:2,category:"Extras & Snacks"},
- {id:"caramel-onion",name:"Caramel Onion",desc:"Geschmorte Zwiebeln",price:1.5,category:"Extras & Snacks"},
- {id:"jalapenos",name:"Jalapeños",desc:"Scharfer Extra-Kick",price:1,category:"Extras & Snacks"},
- {id:"american-cheese",name:"American Cheese",desc:"Extra Cheese",price:1.5,category:"Extras & Snacks"}
- ]};
+ {id:"beef-bacon",name:"Beef Bacon",desc:"Extra topping",price:2,category:"Extras & Snacks"},
+ {id:"sucuk",name:"Sucuk",desc:"Extra topping",price:2,category:"Extras & Snacks"},
+ {id:"patty",name:"Patty",desc:"Extra beef patty",price:3,category:"Extras & Snacks"},
+ {id:"egg",name:"Egg",desc:"Extra egg",price:1.5,category:"Extras & Snacks"},
+ {id:"chilli-cheese",name:"Chilli Cheese",desc:"Extra topping",price:3,category:"Extras & Snacks"},
+ {id:"truffle-mayo",name:"Truffle Mayo",desc:"Dip / sauce",price:2,category:"Extras & Snacks"},
+ {id:"caramel-onion",name:"Caramel Onion",desc:"Extra topping",price:1.5,category:"Extras & Snacks"},
+ {id:"jalapenos",name:"Jalapeños",desc:"Extra topping",price:1,category:"Extras & Snacks"},
+ {id:"american-cheese",name:"American Cheese",desc:"Extra cheese",price:1.5,category:"Extras & Snacks"},
+ {id:"yummy-sauce",name:"Yummy Sauce",desc:"Extra sauce",price:.7,category:"Extras & Snacks"},
+ {id:"extra-sauce",name:"Extra Sauce",desc:"Extra sauce",price:.5,category:"Extras & Snacks"},
+ {id:"fries",name:"French Fries",desc:"Knusprige Pommes",price:3.9,category:"Extras & Snacks"},
+ {id:"sweet-potato",name:"Sweet Potato Fries",desc:"Süßkartoffel-Pommes",price:4.5,category:"Extras & Snacks"},
+ {id:"coleslaw",name:"Coleslaw",desc:"Krautsalat",price:4,category:"Extras & Snacks"},
+ {id:"crab-bites",name:"Crab Bites (Stk.)",desc:"Pro Stück",price:1,category:"Extras & Snacks"},
+ {id:"calamari",name:"Calamari mit Aioli",desc:"Mit Aioli",price:6,category:"Extras & Snacks"}
+ ]}
 const money=n=>new Intl.NumberFormat("de-DE",{style:"currency",currency:"EUR"}).format(n);
 const store={get(key,fallback){try{return JSON.parse(localStorage.getItem("kelsterbite:"+key))??fallback}catch{return fallback}},set(key,value){localStorage.setItem("kelsterbite:"+key,JSON.stringify(value))}};
 let cart=store.get("cart",[]),orders=store.get("orders",[]);
