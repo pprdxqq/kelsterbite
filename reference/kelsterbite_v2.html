@@ -1,1 +1,604 @@
-The requested file reference is not currently visible. Use files.search or files.list to rediscover the file, then retry with a returned ref_id or file_id.
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kelsterbite — Smash Burger Kelsterbach</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=Inter:wght@300;400;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --gold: #c9a255;
+  --gold2: #e8c97a;
+  --dim: #7a6030;
+  --black: #080808;
+  --dark: #101010;
+  --white: #f2ede4;
+  --grey: #555;
+}
+html { scroll-behavior: smooth; }
+body { background: var(--black); color: var(--white); font-family: 'Inter', sans-serif; overflow-x: hidden; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.4rem 3.5rem;
+  mix-blend-mode: normal;
+}
+nav::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, transparent 100%);
+  pointer-events: none;
+}
+.nav-logo {
+  position: relative;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.9rem; letter-spacing: .18em; color: var(--gold);
+}
+.nav-links { position: relative; display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a {
+  color: rgba(242,237,228,.75); text-decoration: none;
+  font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+  transition: color .2s;
+}
+.nav-links a:hover { color: var(--gold); }
+
+/* ── HERO FULLSCREEN ── */
+.hero {
+  position: relative; height: 100vh; min-height: 700px;
+  display: flex; align-items: flex-end; justify-content: flex-start;
+  overflow: hidden;
+}
+.hero-img {
+  position: absolute; inset: 0;
+  background: url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1400&q=80') center 15% / cover no-repeat;
+  filter: brightness(.42) saturate(.75);
+  transform: scale(1.04);
+  transition: transform 8s ease;
+}
+.hero:hover .hero-img { transform: scale(1.0); }
+.hero-vignette {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(to right, rgba(0,0,0,.7) 0%, transparent 60%),
+    linear-gradient(to top, rgba(0,0,0,.9) 0%, transparent 50%);
+}
+.hero-content {
+  position: relative; padding: 0 4rem 5rem;
+  max-width: 700px;
+}
+.hero-tag {
+  display: inline-block;
+  font-size: .65rem; letter-spacing: .3em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1.5rem;
+  border-left: 2px solid var(--gold); padding-left: .8rem;
+}
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(5.5rem, 13vw, 11rem);
+  line-height: .88; letter-spacing: .03em;
+  color: var(--white);
+}
+.hero-title em { color: var(--gold); font-style: normal; }
+.hero-sub {
+  margin-top: 1.5rem;
+  font-size: .9rem; font-weight: 300; letter-spacing: .06em;
+  color: rgba(242,237,228,.5); line-height: 1.7;
+}
+.hero-cta {
+  display: inline-block; margin-top: 2.5rem;
+  padding: .95rem 3rem;
+  background: var(--gold); color: var(--black);
+  text-decoration: none; font-size: .72rem; font-weight: 700;
+  letter-spacing: .18em; text-transform: uppercase;
+  transition: background .25s, transform .2s;
+}
+.hero-cta:hover { background: var(--gold2); transform: translateY(-2px); }
+
+/* ── GOLD STRIP ── */
+.strip {
+  background: var(--gold); padding: .8rem 0; overflow: hidden; white-space: nowrap;
+}
+.strip-track {
+  display: inline-block;
+  animation: marquee 22s linear infinite;
+  font-family: 'Bebas Neue', sans-serif; font-size: .9rem;
+  letter-spacing: .16em; color: var(--black);
+}
+.strip-track span { margin: 0 2.5rem; }
+@keyframes marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+
+/* ── FULLSCREEN BENTO ── */
+/* Section: big photo left, stacked right */
+.bento-a {
+  display: grid;
+  grid-template-columns: 55fr 45fr;
+  height: 90vh; min-height: 600px;
+}
+.bento-img {
+  overflow: hidden; position: relative;
+}
+.bento-img img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: brightness(.88) saturate(.9);
+  transition: transform .7s ease, filter .5s;
+}
+.bento-img:hover img {
+  transform: scale(1.05);
+  filter: brightness(1) saturate(1.05);
+}
+.bento-text {
+  background: var(--dark);
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 5rem 4rem;
+}
+.label {
+  font-size: .65rem; letter-spacing: .3em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1rem;
+}
+.big-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3rem, 5vw, 4.5rem); letter-spacing: .05em; line-height: 1;
+  color: var(--white);
+}
+.divider { width: 40px; height: 2px; background: var(--gold); margin: 1.8rem 0; }
+.body-text {
+  font-size: .9rem; font-weight: 300; line-height: 1.9;
+  color: rgba(242,237,228,.55); max-width: 380px;
+}
+.gold-pill {
+  display: inline-block; margin-top: 2rem;
+  padding: .4rem 1rem; border: 1px solid var(--dim);
+  font-size: .65rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold);
+}
+
+/* ── FULLWIDTH CINEMATIC PHOTO ── */
+.cinema {
+  position: relative; height: 75vh; overflow: hidden;
+}
+.cinema-img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: brightness(.6) saturate(.8);
+  transform: scale(1.02);
+  transition: transform 10s ease;
+}
+.cinema:hover .cinema-img { transform: scale(1); }
+.cinema-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, transparent 40%, rgba(0,0,0,.85) 100%);
+}
+.cinema-caption {
+  position: absolute; bottom: 3.5rem; left: 4rem; right: 4rem;
+  display: flex; justify-content: space-between; align-items: flex-end;
+}
+.cinema-caption h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3rem, 7vw, 6rem); letter-spacing: .06em; line-height: 1;
+  color: var(--white);
+}
+.cinema-caption h2 span { color: var(--gold); }
+.cinema-caption p {
+  font-size: .8rem; font-weight: 300; letter-spacing: .06em;
+  color: rgba(242,237,228,.5); text-align: right; max-width: 260px;
+}
+
+/* ── MENU ── */
+.menu-section {
+  background: var(--black); padding: 8rem 4rem;
+}
+.menu-header {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  margin-bottom: 4rem; padding-bottom: 1.5rem;
+  border-bottom: 1px solid #1e1e1e;
+}
+.menu-tabs {
+  display: flex; gap: 0;
+}
+.tab-btn {
+  background: none; border: none; cursor: pointer;
+  font-family: 'Inter', sans-serif; font-size: .7rem; font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--grey); padding: .6rem 1.5rem;
+  border-bottom: 1px solid transparent; margin-bottom: -1px;
+  transition: color .2s, border-color .2s;
+}
+.tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+.tab-btn:hover { color: var(--white); }
+.menu-panel { display: none; }
+.menu-panel.active { display: block; }
+
+/* Burger list – magazine style */
+.burger-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+.burger-item {
+  padding: 2rem 0; border-bottom: 1px solid #161616;
+  display: grid; grid-template-columns: 1fr auto;
+  gap: .5rem 2rem; align-items: start;
+  transition: background .2s; padding-left: 1rem; padding-right: 1rem;
+}
+.burger-item:hover { background: #0f0f0f; }
+.burger-item:nth-child(odd) { border-right: 1px solid #161616; }
+.b-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.55rem; letter-spacing: .05em; color: var(--white);
+  grid-column: 1; grid-row: 1;
+}
+.b-price {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.3rem; color: var(--gold);
+  grid-column: 2; grid-row: 1;
+  white-space: nowrap;
+}
+.b-desc {
+  font-size: .68rem; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--grey); line-height: 1.7;
+  grid-column: 1 / -1; grid-row: 2;
+}
+.sd-note {
+  font-size: .63rem; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--dim); margin-bottom: 2rem;
+}
+.special-tag {
+  display: inline-block; font-size: .6rem; letter-spacing: .12em;
+  text-transform: uppercase; background: var(--gold); color: var(--black);
+  padding: .15rem .5rem; margin-right: .5rem; vertical-align: middle;
+}
+
+/* Bocadillo */
+.boca-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+.boca-item {
+  padding: 2rem 1rem; border-bottom: 1px solid #161616;
+  display: flex; flex-direction: column; gap: .5rem;
+  transition: background .2s;
+}
+.boca-item:hover { background: #0f0f0f; }
+.boca-item:nth-child(odd) { border-right: 1px solid #161616; }
+.boca-name {
+  font-family: 'Bebas Neue', sans-serif; font-size: 1.45rem; letter-spacing: .05em; color: var(--white);
+}
+.boca-desc { font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: var(--grey); line-height: 1.7; }
+.boca-price { font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem; color: var(--gold); margin-top: .3rem; }
+
+.menu-promo {
+  margin-top: 2.5rem; padding: 1.2rem 1.5rem;
+  border: 1px solid var(--dim); background: rgba(201,162,85,.04);
+  display: flex; align-items: center; gap: 1.5rem;
+}
+.menu-promo strong {
+  font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; color: var(--gold); white-space: nowrap;
+}
+.menu-promo p { font-size: .78rem; color: rgba(242,237,228,.45); letter-spacing: .04em; }
+
+/* Extras */
+.extras-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 4rem; margin-top: 1rem; }
+.extras-col-title {
+  font-family: 'Playfair Display', serif; font-style: italic;
+  font-size: 1.1rem; color: var(--gold); margin-bottom: 1.2rem;
+}
+.e-row {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: .55rem 0; border-bottom: 1px solid #141414;
+}
+.e-name { font-size: .78rem; letter-spacing: .07em; text-transform: uppercase; color: rgba(242,237,228,.8); }
+.e-price { font-family: 'Bebas Neue', sans-serif; font-size: .95rem; color: var(--gold); }
+.bio-note { margin-top: 2rem; font-size: .63rem; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+
+/* ── PHOTO WALL ── */
+.photo-wall {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: 50vh 40vh;
+  gap: 3px;
+  background: var(--black);
+}
+.pw-item { overflow: hidden; position: relative; }
+.pw-item img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: brightness(.82) saturate(.85);
+  transition: filter .5s, transform .6s;
+}
+.pw-item:hover img {
+  filter: brightness(1.0) saturate(1.1);
+  transform: scale(1.06);
+}
+.pw-item.span-row { grid-row: 1 / 3; }
+.pw-item.wide { grid-column: 2 / 4; }
+
+/* ── INFO ── */
+.info-bar {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  border-top: 1px solid #1a1a1a;
+}
+.info-cell {
+  padding: 3.5rem 3.5rem;
+  border-right: 1px solid #1a1a1a;
+  background: var(--dark);
+}
+.info-cell:last-child { border-right: none; }
+.info-cell h3 {
+  font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem;
+  letter-spacing: .12em; color: var(--gold); margin-bottom: 1.2rem;
+}
+.info-cell ul { list-style: none; }
+.info-cell li {
+  font-size: .82rem; color: rgba(242,237,228,.5); line-height: 2.1;
+}
+.info-cell strong { color: var(--white); font-weight: 500; }
+.info-cell a { text-decoration: none; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--black); border-top: 1px solid #161616;
+  padding: 2.5rem 4rem;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: .15em; color: var(--gold); }
+.footer-meta { font-size: .68rem; color: var(--grey); letter-spacing: .08em; text-align: right; line-height: 1.9; }
+.footer-halal { color: var(--dim); text-transform: uppercase; letter-spacing: .12em; }
+
+/* ── MOBILE ── */
+@media (max-width: 800px) {
+  nav { padding: 1.1rem 1.5rem; }
+  .nav-links { display: none; }
+  .hero-content { padding: 0 1.5rem 4rem; }
+  .bento-a { grid-template-columns: 1fr; height: auto; }
+  .bento-img { height: 60vw; }
+  .bento-text { padding: 3rem 1.5rem; }
+  .cinema-caption { left: 1.5rem; right: 1.5rem; flex-direction: column; gap: 1rem; align-items: flex-start; }
+  .menu-section { padding: 5rem 1.5rem; }
+  .menu-header { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+  .burger-list, .boca-list, .extras-grid { grid-template-columns: 1fr; }
+  .burger-item:nth-child(odd), .boca-item:nth-child(odd) { border-right: none; }
+  .photo-wall { grid-template-columns: 1fr 1fr; grid-template-rows: 40vw 40vw; }
+  .pw-item.span-row { grid-row: auto; grid-column: 1 / 3; }
+  .pw-item.wide { grid-column: auto; }
+  .info-bar { grid-template-columns: 1fr; }
+  .info-cell { border-right: none; border-bottom: 1px solid #1a1a1a; padding: 2.5rem 1.5rem; }
+  footer { flex-direction: column; gap: 1rem; text-align: center; }
+  .footer-meta { text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Kelsterbite</div>
+  <ul class="nav-links">
+    <li><a href="#menu">Speisekarte</a></li>
+    <li><a href="#info">Infos</a></li>
+    <li><a href="tel:015732002266">01573 200 2266</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-img"></div>
+  <div class="hero-vignette"></div>
+  <div class="hero-content">
+    <p class="hero-tag">Kelsterbach · Bergstraße 31</p>
+    <h1 class="hero-title">KELSTER<em>BITE</em></h1>
+    <p class="hero-sub">Handcrafted Smash Burgers<br>Frisches Fleisch vom Biometzger · 100% Halal</p>
+    <a href="#menu" class="hero-cta">Speisekarte entdecken</a>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-track">
+    <span>SMASH BURGER</span><span>·</span><span>BOCADILLOS</span><span>·</span><span>BAGUETTES</span><span>·</span><span>SWEET POTATO FRIES</span><span>·</span><span>HALAL</span><span>·</span><span>BIOMETZGER</span><span>·</span><span>KELSTERBACH</span><span>·</span>
+    <span>SMASH BURGER</span><span>·</span><span>BOCADILLOS</span><span>·</span><span>BAGUETTES</span><span>·</span><span>SWEET POTATO FRIES</span><span>·</span><span>HALAL</span><span>·</span><span>BIOMETZGER</span><span>·</span><span>KELSTERBACH</span><span>·</span>
+  </div>
+</div>
+
+<!-- BENTO A: craft photo left, text right -->
+<div class="bento-a">
+  <div class="bento-img">
+    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1400&q=80" alt="Craft">
+  </div>
+  <div class="bento-text">
+    <p class="label">Unser Handwerk</p>
+    <h2 class="big-title">Echt.<br>Frisch.<br>Gesmashed.</h2>
+    <div class="divider"></div>
+    <p class="body-text">Jedes Patty direkt vom Biometzger — auf der heißen Platte gesmashed, in Sekunden perfektioniert. Keine Kompromisse bei Qualität oder Geschmack.</p>
+    <span class="gold-pill">✦ Alle Fleischprodukte 100% Halal</span>
+  </div>
+</div>
+
+<!-- CINEMA: fullwidth burger hero -->
+<div class="cinema">
+  <img class="cinema-img" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1400&q=80" alt="Burger">
+  <div class="cinema-overlay"></div>
+  <div class="cinema-caption">
+    <h2>DER BESTE<br><span>BURGER</span><br>DER STADT.</h2>
+    <p>Handgepresst. Knusprig. Saftig.<br>So wie ein Smash Burger sein soll.</p>
+  </div>
+</div>
+
+<!-- MENU -->
+<section id="menu" class="menu-section">
+  <div class="menu-header">
+    <div>
+      <p class="label">Was wir machen</p>
+      <h2 class="big-title">Die Speisekarte</h2>
+    </div>
+    <div class="menu-tabs">
+      <button class="tab-btn active" onclick="showTab('smash',this)">Smash Burger</button>
+      <button class="tab-btn" onclick="showTab('boca',this)">Bocadillos</button>
+      <button class="tab-btn" onclick="showTab('extras',this)">Extras & Snacks</button>
+    </div>
+  </div>
+
+  <!-- SMASH BURGER -->
+  <div id="tab-smash" class="menu-panel active">
+    <p class="sd-note">Alle Burger erhältlich als Single / Double</p>
+    <div class="burger-list">
+      <div class="burger-item">
+        <span class="b-name">El Clásico</span>
+        <span class="b-price">6 / 9€</span>
+        <span class="b-desc">Beef · American Cheese · Pickles · Onion · Ketchup · Mustard</span>
+      </div>
+      <div class="burger-item">
+        <span class="b-name">Muuh York</span>
+        <span class="b-price">8 / 11€</span>
+        <span class="b-desc">Beef · American Cheese · Beef Bacon · Salad · Tomato · Pickles · Onion · Ketchup · Mustard</span>
+      </div>
+      <div class="burger-item">
+        <span class="b-name">Smoky Joe</span>
+        <span class="b-price">8 / 11€</span>
+        <span class="b-desc">Beef · American Cheese · Salad · Tomato · Pickles · Caramelized Onion · Smoky Sauce</span>
+      </div>
+      <div class="burger-item">
+        <span class="b-name">Eggmek</span>
+        <span class="b-price">9 / 12€</span>
+        <span class="b-desc">Beef · American Cheese · Pickles · Onion · Egg · Sucuk · Ketchup · Mustard</span>
+      </div>
+      <div class="burger-item">
+        <span class="b-name">Chickeriki</span>
+        <span class="b-price">7 / 10€</span>
+        <span class="b-desc">Chicken · American Cheese · Salad · Tomato · House Sauce</span>
+      </div>
+      <div class="burger-item">
+        <span class="b-name"><span class="special-tag">Special</span>Krosse Krabbe</span>
+        <span class="b-price">6€</span>
+        <span class="b-desc">Krosse Krabben · Salad · Tomato · House Sauce</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOCADILLOS -->
+  <div id="tab-boca" class="menu-panel">
+    <div class="boca-list">
+      <div class="boca-item">
+        <span class="boca-name">Philly-Cheese Steak</span>
+        <span class="boca-desc">Steak · Onion · Cheese Sauce</span>
+        <span class="boca-price">13€</span>
+      </div>
+      <div class="boca-item">
+        <span class="boca-name">NY-Chopped Cheese</span>
+        <span class="boca-desc">Beef · Cheese · Onion · Paprika · Salad · Tomato · Ketchup · Mayo</span>
+        <span class="boca-price">9€</span>
+      </div>
+      <div class="boca-item">
+        <span class="boca-name">Chicken-Chopped Cheese</span>
+        <span class="boca-desc">Chicken · Cheese · Onion · Paprika · Salad · Tomato · House Sauce</span>
+        <span class="boca-price">9€</span>
+      </div>
+      <div class="boca-item">
+        <span class="boca-name">Mergues</span>
+        <span class="boca-desc">Mergues · Fries · Tomato Vegetable Sauce</span>
+        <span class="boca-price">9€</span>
+      </div>
+      <div class="boca-item">
+        <span class="boca-name">Tiger Shrimps</span>
+        <span class="boca-desc">Shrimps · Fries · Salad · Garlic Mayo</span>
+        <span class="boca-price">9,90€</span>
+      </div>
+    </div>
+    <div class="menu-promo">
+      <strong>Menü +5€</strong>
+      <p>Jedes Gericht als Menü mit Getränk nach Wahl und French Fries</p>
+    </div>
+  </div>
+
+  <!-- EXTRAS & SNACKS -->
+  <div id="tab-extras" class="menu-panel">
+    <div class="extras-grid">
+      <div>
+        <p class="extras-col-title">Extras</p>
+        <div class="e-row"><span class="e-name">Beef Bacon</span><span class="e-price">2,00€</span></div>
+        <div class="e-row"><span class="e-name">Sucuk</span><span class="e-price">2,00€</span></div>
+        <div class="e-row"><span class="e-name">Patty</span><span class="e-price">3,00€</span></div>
+        <div class="e-row"><span class="e-name">Egg</span><span class="e-price">1,50€</span></div>
+        <div class="e-row"><span class="e-name">Chilli Cheese</span><span class="e-price">3,00€</span></div>
+        <div class="e-row"><span class="e-name">Truffle Mayo</span><span class="e-price">2,00€</span></div>
+        <div class="e-row"><span class="e-name">Caramel Onion</span><span class="e-price">1,50€</span></div>
+        <div class="e-row"><span class="e-name">Jalapeños</span><span class="e-price">1,00€</span></div>
+        <div class="e-row"><span class="e-name">American Cheese</span><span class="e-price">1,50€</span></div>
+        <div class="e-row"><span class="e-name">Yummy Sauce</span><span class="e-price">0,70€</span></div>
+        <div class="e-row"><span class="e-name">Extra Sauce</span><span class="e-price">0,50€</span></div>
+      </div>
+      <div>
+        <p class="extras-col-title">Snacks</p>
+        <div class="e-row"><span class="e-name">French Fries</span><span class="e-price">3,90€</span></div>
+        <div class="e-row"><span class="e-name">Sweet Potato Fries</span><span class="e-price">4,50€</span></div>
+        <div class="e-row"><span class="e-name">Coleslaw</span><span class="e-price">4,00€</span></div>
+        <div class="e-row"><span class="e-name">Crab Bites Stk.</span><span class="e-price">1,00€</span></div>
+        <div class="e-row"><span class="e-name">Calamari mit Aioli</span><span class="e-price">6,00€</span></div>
+      </div>
+    </div>
+    <p class="bio-note">★ Wir beziehen alle Fleischprodukte vom Biometzger · Allergene auf Anfrage</p>
+  </div>
+</section>
+
+<!-- PHOTO WALL -->
+<div class="photo-wall">
+  <div class="pw-item span-row">
+    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1400&q=80" alt="Eggmek Burger">
+  </div>
+  <div class="pw-item">
+    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1400&q=80" alt="Frisches Fleisch">
+  </div>
+  <div class="pw-item">
+    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1400&q=80" alt="Bocadillo">
+  </div>
+  <div class="pw-item wide">
+    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1400&q=80" alt="Overhead">
+  </div>
+</div>
+
+<!-- INFO -->
+<div id="info" class="info-bar">
+  <div class="info-cell">
+    <h3>Standort</h3>
+    <ul>
+      <li><strong>Bergstraße 31</strong></li>
+      <li>65451 Kelsterbach</li>
+      <li>&nbsp;</li>
+      <li style="color:var(--dim)">Parkplatz vorhanden</li>
+      <li style="color:var(--dim)">Kartenzahlung · Takeaway</li>
+    </ul>
+  </div>
+  <div class="info-cell">
+    <h3>Öffnungszeiten</h3>
+    <ul>
+      <li><strong>Mo – Mi</strong>&nbsp;&nbsp; 11–14 &amp; 17–22 Uhr</li>
+      <li><strong>Do</strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Ruhetag</li>
+      <li><strong>Fr</strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 11–14 &amp; 17–22 Uhr</li>
+      <li><strong>Sa – So</strong>&nbsp;&nbsp; 10–14 &amp; 17–22 Uhr</li>
+    </ul>
+  </div>
+  <div class="info-cell">
+    <h3>Kontakt</h3>
+    <ul>
+      <li><a href="tel:015732002266" style="color:var(--white)"><strong>01573 200 2266</strong></a></li>
+      <li><a href="mailto:kelsterbite@gmail.com" style="color:rgba(242,237,228,.4);font-size:.78rem">kelsterbite@gmail.com</a></li>
+      <li>&nbsp;</li>
+      <li><a href="https://www.instagram.com/kelsterbite" target="_blank" style="color:var(--dim)">@kelsterbite</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Kelsterbite</div>
+  <div class="footer-meta">
+    <p>Bergstraße 31 · 65451 Kelsterbach</p>
+    <p>© 2025 Kelsterbite Smash Burger</p>
+    <p class="footer-halal">Biometzger · 100% Halal</p>
+  </div>
+</footer>
+
+<script>
+function showTab(name, btn) {
+  document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+
+<!-- Reference copy: embedded JPEG payloads replaced with a remote burger image to keep the repository lightweight. Original supplied HTML structure, typography and color system are retained. -->
+</body>
+</html>
