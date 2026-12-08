@@ -10,7 +10,8 @@ const STORE="kelsterbite.cart.v2";
 type ArtworkProps={product:Product;removed:string[];added:Extra[];double:boolean;rotation:number;spin:boolean;onRotate:(delta:number)=>void;onSpin:()=>void};
 const layerKind=(name:string)=>{
  const n=name.toLowerCase();
- if(n.includes("beef")||n==="chicken"||n==="patty")return "patty";
+ if(n==="chicken")return "chicken";
+ if(n.includes("beef")||n==="patty")return "patty";
  if(n.includes("cheese"))return "cheese";
  if(n.includes("pickle"))return "pickle";
  if(n.includes("onion"))return "onion";
@@ -26,7 +27,7 @@ const layerKind=(name:string)=>{
 function IngredientArt({kind}:{kind:string}){
  const common={stroke:"#24150f",strokeWidth:"2",strokeLinejoin:"round" as const};
  return <svg className={"ingredient-art art-"+kind} viewBox="0 0 300 54" aria-hidden="true">
- {kind==="patty"&&<><path d="M22 30 Q34 5 78 13 Q140 0 191 13 Q252 4 278 28 L270 42 Q150 52 30 42Z" fill="url(#meat)"/><path d="M38 27 Q78 17 111 27 T180 26 T260 27" fill="none" stroke="#d08a54" strokeWidth="4" strokeLinecap="round"/><path d="M60 37l14-8m45 10 12-10m54 10 15-9m24 8 10-7" stroke="#24100b" strokeWidth="3"/><defs><linearGradient id="meat" x2="0" y2="1"><stop stopColor="#85452e"/><stop offset="1" stopColor="#32150f"/></linearGradient></defs></>}
+ {kind==="patty"&&<><path d="M22 30 Q34 5 78 13 Q140 0 191 13 Q252 4 278 28 L270 42 Q150 52 30 42Z" fill="#62301f"/><path d="M38 27 Q78 17 111 27 T180 26 T260 27" fill="none" stroke="#d08a54" strokeWidth="4" strokeLinecap="round"/><path d="M60 37l14-8m45 10 12-10m54 10 15-9m24 8 10-7" stroke="#24100b" strokeWidth="3"/></>}
  {kind==="chicken"&&<path d="M22 30 Q35 5 78 13 Q140 0 191 13 Q252 4 278 28 L270 42 Q150 52 30 42Z" fill="#d7a45e" stroke="#70401f" strokeWidth="3"/>}
  {kind==="cheese"&&<path d="M22 14 Q150 5 278 15 L263 42 239 34 219 47 195 35 171 47 145 35 120 47 95 35 72 45 52 32 30 40Z" fill="#f3c94f" stroke="#a66c25" strokeWidth="2"/>}
  {kind==="pickle"&&[0,1,2,3].map((x)=><g key={x} transform={"translate("+(35+x*58)+",0) rotate("+(x%2?7:-7)+" 28 27)"}><ellipse cx="28" cy="27" rx="25" ry="12" fill="#66823b" stroke="#344522" strokeWidth="2"/><path d="M13 25l5-3m9 9 5-7m8 4 4-5" stroke="#c5d58b" strokeWidth="2" strokeLinecap="round"/></g>)}
@@ -41,12 +42,13 @@ function IngredientArt({kind}:{kind:string}){
  </svg>;
 }
 function BurgerArtwork({product,removed,added,double,rotation,spin,onRotate,onSpin}:ArtworkProps){
- const base=product.ingredients.map((name,index)=>({id:"base-"+index,name,kind:layerKind(name),base:true})).filter(x=>x.kind);
- const extras=added.map(x=>({id:"extra-"+x.id,name:x.label,kind:layerKind(x.label)|| (x.id==="patty"?"patty":null),base:false})).filter(x=>x.kind);
+ type LayerItem={id:string;name:string;kind:string;base:boolean};
+ const base:LayerItem[]=product.ingredients.map((name,index)=>({id:"base-"+index,name,kind:layerKind(name)||"",base:true})).filter(x=>!!x.kind);
+ const extras:LayerItem[]=added.map(x=>({id:"extra-"+x.id,name:x.label,kind:layerKind(x.label)|| (x.id==="patty"?"patty":""),base:false})).filter(x=>!!x.kind);
  const visible=[...base,...(double?[{id:"double-patty",name:"Double Patty",kind:"patty",base:false}]:[]),...extras].filter(x=>!removed.includes(x.name));
- const order:Record<string,number>={sauce:1,lettuce:2,tomato:3,pickle:4,onion:5,bacon:6,sausage:6,egg:7,cheese:8,patty:9};
+ const order:Record<string,number>={patty:1,chicken:1,cheese:2,egg:3,bacon:4,sausage:4,onion:5,pickle:6,tomato:7,lettuce:8,sauce:9,jalapeno:6};
  visible.sort((a,b)=>(order[a.kind]||5)-(order[b.kind]||5));
- return <div className="burger-stage" onPointerDown={e=>e.currentTarget.setPointerCapture(e.pointerId)} onPointerMove={e=>{if(e.buttons===1)onRotate(e.movementX)}} role="img" aria-label={product.name+" illustrated burger preview, drag to rotate"}>
+ return <div className="burger-stage" aria-label={product.name+" illustrated burger preview. Drag horizontally to rotate."} onPointerDown={e=>e.currentTarget.setPointerCapture(e.pointerId)} onPointerMove={e=>{if(e.buttons===1)onRotate(e.movementX)}}>
   <div className={"burger-stack"+(spin?" is-spinning":"")} style={{"--burger-rotation":rotation+"deg"} as React.CSSProperties}>
    <div className="bun-cap"><span className="sesame s1"/><span className="sesame s2"/><span className="sesame s3"/><span className="sesame s4"/><span className="sesame s5"/></div>
    {visible.map(x=><div key={x.id} className={"burger-layer layer-"+x.kind+(x.base?"":" layer-added")}><IngredientArt kind={x.kind}/></div>)}
@@ -57,7 +59,7 @@ function BurgerArtwork({product,removed,added,double,rotation,spin,onRotate,onSp
 }
 
 export default function KelsterbiteApp({route}:{route:string}){
- const [cart,setCart]=useState<CartLine[]>([]),[category,setCategory]=useState("smash-burger"),[double,setDouble]=useState(false),[menu,setMenu]=useState(false),[removed,setRemoved]=useState<string[]>([]),[added,setAdded]=useState<Extra[]>([]),[notice,setNotice]=useState("");
+ const [cart,setCart]=useState<CartLine[]>([]),[rotation,setRotation]=useState(0),[spin,setSpin]=useState(false),[category,setCategory]=useState("smash-burger"),[double,setDouble]=useState(false),[menu,setMenu]=useState(false),[removed,setRemoved]=useState<string[]>([]),[added,setAdded]=useState<Extra[]>([]),[notice,setNotice]=useState("");
  useEffect(()=>{try{setCart(JSON.parse(localStorage.getItem(STORE)||"[]"))}catch{}},[]);
  useEffect(()=>{localStorage.setItem(STORE,JSON.stringify(cart))},[cart]);
  const subtotal=cart.reduce((s,x)=>s+x.unit*x.qty,0);
