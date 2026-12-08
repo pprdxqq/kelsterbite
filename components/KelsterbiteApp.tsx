@@ -45,13 +45,13 @@ function BurgerArtwork({product,removed,added,double,rotation,spin,onRotate,onSp
  type LayerItem={id:string;name:string;kind:string;base:boolean};
  const base:LayerItem[]=product.ingredients.map((name,index)=>({id:"base-"+index,name,kind:layerKind(name)||"",base:true})).filter(x=>!!x.kind);
  const extras:LayerItem[]=added.map(x=>({id:"extra-"+x.id,name:x.label,kind:layerKind(x.label)|| (x.id==="patty"?"patty":""),base:false})).filter(x=>!!x.kind);
- const visible=[...base,...(double?[{id:"double-patty",name:"Double Patty",kind:"patty",base:false}]:[]),...extras].filter(x=>!removed.includes(x.name));
+ const visible:LayerItem[]=[...base,...(double?[{id:"double-patty",name:"Double Patty",kind:"patty",base:false}]:[]),...extras];
  const order:Record<string,number>={patty:1,chicken:1,cheese:2,egg:3,bacon:4,sausage:4,onion:5,pickle:6,tomato:7,lettuce:8,sauce:9,jalapeno:6};
  visible.sort((a,b)=>(order[a.kind]||5)-(order[b.kind]||5));
  return <div className="burger-stage" aria-label={product.name+" illustrated burger preview. Drag horizontally to rotate."} onPointerDown={e=>e.currentTarget.setPointerCapture(e.pointerId)} onPointerMove={e=>{if(e.buttons===1)onRotate(e.movementX)}}>
   <div className={"burger-stack"+(spin?" is-spinning":"")} style={{"--burger-rotation":rotation+"deg"} as React.CSSProperties}>
    <div className="bun-cap"><span className="sesame s1"/><span className="sesame s2"/><span className="sesame s3"/><span className="sesame s4"/><span className="sesame s5"/></div>
-   {visible.map(x=><div key={x.id} className={"burger-layer layer-"+x.kind+(x.base?"":" layer-added")}><IngredientArt kind={x.kind}/></div>)}
+   {visible.map(x=><div key={x.id} className={"burger-layer layer-"+x.kind+(x.base?"":" layer-added")+(x.base&&removed.includes(x.name)?" is-removed":"")}><IngredientArt kind={x.kind}/></div>)}
    <div className="bun-base"/>
   </div>
   <div className="art-controls"><span>↔ DRAG TO ROTATE</span><button type="button" onClick={onSpin}>{spin?"STOP ROTATION":"360° AUTO ROTATE"}</button></div>
